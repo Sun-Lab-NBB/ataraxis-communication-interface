@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 # Project metadata section. Provides the general ID information about the project.
 [project]
 name = "ataraxis-communication-interface"
-version = "7.1.1"
+version = "7.1.2"
 description = "Provides the centralized interface for exchanging commands and data between Arduino and Teensy microcontrollers and host-computers."
 readme = "README.md"
 license = "Apache-2.0"
@@ -44,7 +44,7 @@ classifiers = [
 dependencies = [
     # Ataraxis Libraries
     "ataraxis-time>=7,<8",
-    "ataraxis-base-utilities>=7,<8",
+    "ataraxis-base-utilities>=7.1,<8",      # 7.1 first exports guard_agent_call
     "ataraxis-data-structures>=7.1,<8",     # 7.1 first exports atomic_write and index_marker_files
     "ataraxis-transport-layer-pc>=5.1,<6",  # 5.1 first exposes the reception_payload accessor
 
@@ -86,6 +86,7 @@ dev = [
 
     # Development Automation
     "ataraxis-automation>=9,<10",
+    "pytest>=9,<9.2",  # 9.2 ignores the node ID rewrite through which pytest-xdist 3.8 applies xdist_group markers
 
     # Types
     "types-psutil>=7,<8",

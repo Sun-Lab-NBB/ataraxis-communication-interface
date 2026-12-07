@@ -2,6 +2,8 @@ from typing import Literal
 from pathlib import Path
 from collections.abc import Callable as Callable
 
+import click
+
 from ..communication import MQTTCommunication as MQTTCommunication
 from ..orchestration import run_log_processing_pipeline as run_log_processing_pipeline
 from ..microcontroller import (
@@ -11,8 +13,18 @@ from ..microcontroller import (
 )
 
 _CONTEXT_SETTINGS: dict[str, int]
+_MCP_SERVER: str
+_CLI_REFERENCE_SKILL: str
+_AGENT_REPLACEMENTS: dict[str, str | None]
 
 def _report_command_failure[**P](command: Callable[P, None]) -> Callable[P, None]: ...
+
+class _AgentGuardedGroup(click.Group):
+    group_class = type
+    def resolve_command(
+        self, ctx: click.Context, args: list[str]
+    ) -> tuple[str | None, click.Command | None, list[str]]: ...
+
 def axci_cli() -> None: ...
 @_report_command_failure
 def identify(baudrate: int) -> None: ...
